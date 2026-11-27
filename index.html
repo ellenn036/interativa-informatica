@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercado da Evelin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: faixa de topo com status "aberto agora", depois ofertas como etiquetas de gôndola, ranking dos mais vendidos e horário em tabela. */
+:root {
+  --bg: #f6f8f3;
+  --surface: #ffffff;
+  --fg: #1f2a1c;
+  --muted: #5d6b58;
+  --line: #dfe6d8;
+  --green: #2f7a3a;
+  --green-soft: #e3f0e1;
+  --red: #c8321f;
+  --tag: #ffd84a;
+  --tag-fg: #2a2205;
+  --closed: #a33a2a;
+  --closed-soft: #f8e3df;
+  --font-display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131a12; --surface: #1b241a; --fg: #e9efe5; --muted: #a3b19d; --line: #2d3a2b;
+    --green: #6cc47a; --green-soft: #213622; --red: #ff7a64; --tag: #f2cb3a; --tag-fg: #241d03;
+    --closed: #ff8b78; --closed-soft: #3a211c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131a12; --surface: #1b241a; --fg: #e9efe5; --muted: #a3b19d; --line: #2d3a2b;
+  --green: #6cc47a; --green-soft: #213622; --red: #ff7a64; --tag: #f2cb3a; --tag-fg: #241d03;
+  --closed: #ff8b78; --closed-soft: #3a211c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+}
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+
+/* Topo */
+header { padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--line); }
+.top { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: end; justify-content: space-between; }
+.brand small {
+  display: block; text-transform: uppercase; letter-spacing: .12em;
+  font-size: .75rem; font-weight: 700; color: var(--green); margin-bottom: .4rem;
+}
+.brand h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 800; letter-spacing: -.02em; }
+.brand p { margin: .6rem 0 0; color: var(--muted); max-width: 40ch; }
+.status {
+  display: flex; align-items: center; gap: .75rem;
+  background: var(--green-soft); color: var(--green);
+  padding: .8rem 1.1rem; border-radius: 999px; font-weight: 700;
+}
+.status.fechado { background: var(--closed-soft); color: var(--closed); }
+.status .dot { width: .7rem; height: .7rem; border-radius: 50%; background: currentColor; flex: none; }
+.status.aberto .dot { animation: pulse 2s ease-in-out infinite; }
+.status span.sub { font-weight: 600; opacity: .85; }
+@keyframes pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .status.aberto .dot { animation: none; } }
+
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.5rem; }
+nav a { color: var(--fg); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--line); }
+nav a:hover, nav a:focus-visible { border-color: var(--green); outline: none; }
+
+section { padding-block: 3rem; }
+.sec-head { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; justify-content: space-between; margin-bottom: 1.5rem; }
+.sec-head h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; }
+.sec-head p { margin: 0; color: var(--muted); }
+
+/* Ofertas: etiqueta de gôndola */
+.ofertas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.oferta {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.oferta .foto { font-size: 3.2rem; text-align: center; padding-block: 1.2rem .6rem; }
+.oferta .info { padding: 0 1rem .9rem; flex: 1; }
+.oferta h3 { font-size: 1.15rem; font-weight: 600; }
+.oferta .un { color: var(--muted); font-size: .9rem; }
+.etiqueta {
+  background: var(--tag); color: var(--tag-fg);
+  padding: .7rem 1rem; display: flex; align-items: end; justify-content: space-between; gap: .5rem;
+  border-top: 2px dashed rgba(0,0,0,.18);
+}
+.etiqueta .de { font-size: .85rem; }
+.etiqueta .de s { opacity: .75; }
+.etiqueta .por { font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; line-height: 1; color: #b3220f; font-variant-numeric: tabular-nums; }
+.etiqueta .por sup { font-size: .55em; vertical-align: .55em; margin-right: .1em; }
+.desconto {
+  background: var(--red); color: #fff; font-weight: 700; font-size: .8rem;
+  padding: .2rem .55rem; border-radius: 6px; white-space: nowrap;
+}
+
+/* Mais vendidos: ranking */
+.ranking { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .75rem 1.5rem; }
+.ranking li {
+  display: grid; grid-template-columns: 2.4rem 3rem 1fr auto; align-items: center; gap: .75rem;
+  padding-block: .8rem; border-bottom: 1px solid var(--line);
+}
+.ranking .pos { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--green); font-variant-numeric: tabular-nums; }
+.ranking .ico { font-size: 2rem; text-align: center; }
+.ranking .nome { min-width: 0; }
+.ranking .nome strong { display: block; }
+.ranking .nome span { color: var(--muted); font-size: .9rem; }
+.ranking .preco { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Horário */
+.horario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+td { padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+tr.hoje td { background: var(--green-soft); color: var(--green); font-weight: 700; }
+tr.hoje td:first-child::after { content: " · hoje"; font-weight: 600; }
+.contato { display: grid; gap: 1rem; }
+.contato div strong { display: block; text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; color: var(--muted); }
+.contato div span { font-size: 1.1rem; font-weight: 600; user-select: all; }
+
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .9rem; }
+.aviso { font-size: .85rem; color: var(--muted); margin-top: 1rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <small>Mercado de bairro</small>
+        <h1>Mercado da Evelin</h1>
+        <p>Hortifrúti fresquinho, pão quentinho e tudo o que falta em casa, aqui pertinho de você.</p>
+      </div>
+      <div id="status" class="status" role="status">
+        <span class="dot"></span>
+        <span><span id="status-txt">Verificando horário…</span> <span class="sub" id="status-sub"></span></span>
+      </div>
+    </div>
+    <nav>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#mais-vendidos">Mais vendidos</a>
+      <a href="#horario">Horário e contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="ofertas">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ofertas da semana</h2>
+        <p>Válidas enquanto durarem os estoques.</p>
+      </div>
+      <div class="ofertas" id="lista-ofertas"></div>
+    </div>
+  </section>
+
+  <section id="mais-vendidos" style="background: var(--surface); border-block: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Os mais vendidos</h2>
+        <p>O que os vizinhos mais levam.</p>
+      </div>
+      <ol class="ranking" id="lista-vendidos"></ol>
+    </div>
+  </section>
+
+  <section id="horario">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Horário de funcionamento</h2>
+      </div>
+      <div class="horario-grid">
+        <table><tbody id="tabela-horario"></tbody></table>
+        <div class="contato">
+          <div><strong>Endereço</strong><span>Rua das Flores, 123 – Centro</span></div>
+          <div><strong>WhatsApp</strong><span>(11) 90000-0000</span></div>
+          <div><strong>Pagamento</strong><span>Dinheiro, Pix, débito e crédito</span></div>
+        </div>
+      </div>
+      <p class="aviso">Endereço, telefone, preços e produtos são exemplos. Troque pelos dados reais do mercado.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Mercado da Evelin · feito com carinho para o bairro</div>
+</footer>
+
+<script>
+// ===== Edite aqui os dados do mercado =====
+// Horário: [abre, fecha] em horas (ex.: 7.5 = 7h30). null = fechado.
+const HORARIO = {
+  0: [7, 13],   // Domingo
+  1: [7, 21],   // Segunda
+  2: [7, 21],   // Terça
+  3: [7, 21],   // Quarta
+  4: [7, 21],   // Quinta
+  5: [7, 21],   // Sexta
+  6: [7, 20],   // Sábado
+};
+
+const OFERTAS = [
+  { nome: "Banana prata",       un: "kg",          de: 6.99,  por: 4.49,  foto: "🍌" },
+  { nome: "Tomate",             un: "kg",          de: 8.90,  por: 5.99,  foto: "🍅" },
+  { nome: "Arroz tipo 1",       un: "pacote 5 kg", de: 29.90, por: 24.90, foto: "🍚" },
+  { nome: "Café torrado",       un: "pacote 500 g",de: 19.90, por: 15.99, foto: "☕" },
+  { nome: "Leite integral",     un: "caixa 1 L",   de: 5.79,  por: 4.59,  foto: "🥛" },
+  { nome: "Pão francês",        un: "kg",          de: 16.90, por: 13.90, foto: "🥖" },
+];
+
+const MAIS_VENDIDOS = [
+  { nome: "Pão francês",          detalhe: "Saindo do forno às 7h e 17h", preco: "R$ 13,90/kg", foto: "🥖" },
+  { nome: "Leite integral",       detalhe: "Caixa 1 L",                  preco: "R$ 4,59",     foto: "🥛" },
+  { nome: "Ovos brancos",         detalhe: "Bandeja com 12",             preco: "R$ 11,90",    foto: "🥚" },
+  { nome: "Feijão carioca",       detalhe: "Pacote 1 kg",                preco: "R$ 8,49",     foto: "🫘" },
+  { nome: "Banana prata",         detalhe: "Por quilo",                  preco: "R$ 4,49/kg",  foto: "🍌" },
+  { nome: "Refrigerante 2 L",     detalhe: "Vários sabores",             preco: "R$ 9,99",     foto: "🥤" },
+];
+// ==========================================
+
+const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+const brl = v => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const hora = h => { const m = Math.round((h % 1) * 60); return Math.floor(h) + "h" + (m ? String(m).padStart(2, "0") : ""); };
+
+document.getElementById("lista-ofertas").innerHTML = OFERTAS.map(o => {
+  const pct = Math.round((1 - o.por / o.de) * 100);
+  const [reais, cent] = brl(o.por).split(",");
+  return `<article class="oferta">
+    <div class="foto" aria-hidden="true">${o.foto}</div>
+    <div class="info"><h3>${o.nome}</h3><div class="un">${o.un}</div></div>
+    <div class="etiqueta">
+      <div><div class="de">De <s>R$ ${brl(o.de)}</s> por</div>
+      <div class="por"><sup>R$</sup>${reais},${cent}</div></div>
+      <span class="desconto">-${pct}%</span>
+    </div>
+  </article>`;
+}).join("");
+
+document.getElementById("lista-vendidos").innerHTML = MAIS_VENDIDOS.map((p, i) => `
+  <li>
+    <span class="pos">${i + 1}º</span>
+    <span class="ico" aria-hidden="true">${p.foto}</span>
+    <span class="nome"><strong>${p.nome}</strong><span>${p.detalhe}</span></span>
+    <span class="preco">${p.preco}</span>
+  </li>`).join("");
+
+const agora = new Date();
+const hoje = agora.getDay();
+// Tabela começando na segunda
+document.getElementById("tabela-horario").innerHTML = [1,2,3,4,5,6,0].map(d => {
+  const h = HORARIO[d];
+  return `<tr class="${d === hoje ? "hoje" : ""}"><td>${DIAS[d]}</td><td>${h ? hora(h[0]) + " às " + hora(h[1]) : "Fechado"}</td></tr>`;
+}).join("");
+
+// Status aberto/fechado
+(function () {
+  const el = document.getElementById("status");
+  const txt = document.getElementById("status-txt");
+  const sub = document.getElementById("status-sub");
+  const h = agora.getHours() + agora.getMinutes() / 60;
+  const hj = HORARIO[hoje];
+  if (hj && h >= hj[0] && h < hj[1]) {
+    el.className = "status aberto";
+    txt.textContent = "Aberto agora";
+    sub.textContent = "· fecha às " + hora(hj[1]);
+    return;
+  }
+  el.className = "status fechado";
+  txt.textContent = "Fechado agora";
+  if (hj && h < hj[0]) { sub.textContent = "· abre hoje às " + hora(hj[0]); return; }
+  for (let i = 1; i <= 7; i++) {
+    const d = (hoje + i) % 7;
+    if (HORARIO[d]) {
+      sub.textContent = "· abre " + (i === 1 ? "amanhã" : DIAS[d].toLowerCase()) + " às " + hora(HORARIO[d][0]);
+      return;
+    }
+  }
+})();
+</script>
+</body>
+</html>
