@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-type="place" data-radius="soft" data-buttons="block" data-page-mode="short" data-motion>
+<html lang="pt-BR" data-type="place" data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,14 +11,14 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f6f1e7">
 <!-- <link rel="canonical" href="https://[domínio do mercado]/"> -->
 <meta name="site-kind" content="other">
 <meta name="page-type" content="place">
 <meta name="page-kind" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -27,14 +27,14 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #ffffff; --p-surface: #f4f4f2; --p-ink: #1f2b4d; --p-muted: #646b81;
-  --p-accent: #f7941d; --p-accent-ink: #1f2b4d; --p-action: #f7941d; --p-action-ink: #1f2b4d;
-  --p-inv-bg: #05070a; --p-inv-surface: #111417; --p-inv-ink: #ffffff; --p-inv-muted: #939597;
-  --p-inv-accent: #f7941d; --p-inv-accent-ink: #1f2b4d; --p-inv-action: #f7941d; --p-inv-action-ink: #1f2b4d;
-  --font-display: "Instrument Sans", system-ui, sans-serif;
-  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --p-bg: #f6f1e7; --p-surface: #ebe3d4; --p-ink: #2b241e; --p-muted: #6a5f54;
+  --p-accent: #a3472b; --p-accent-ink: #ffffff; --p-action: #a3472b; --p-action-ink: #ffffff;
+  --p-inv-bg: #2b241e; --p-inv-surface: #37302a; --p-inv-ink: #f6f1e7; --p-inv-muted: #a29c94;
+  --p-inv-accent: #f6f1e7; --p-inv-accent-ink: #2b241e; --p-inv-action: #f6f1e7; --p-inv-action-ink: #2b241e;
+  --font-display: "Albert Sans", system-ui, sans-serif;
+  --font-text: "Albert Sans", system-ui, sans-serif;
   --display-weight: 400;
-  --display-tracking: -0.02em;
+  --display-tracking: -0.025em;
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,29 +44,32 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 <style>
-  /* the short page's section: the old price under each offer, muted at the same size */
   .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-body, 16px); }
-  /* the orange of the dealt palette reads 2.3:1 on white: the focus ring takes the ink so it shows (3:1 needed) */
-  :focus-visible { outline-color: var(--p-ink); }
-  @media (max-width: 639px) { #loja .pl-photo > img { aspect-ratio: 16 / 9; } }
+  .tile--square { --tile-ratio: 1 / 1; }
+  .strip { margin-top: var(--s-7); }
+  /* close-word: the name is 17 letters, so its size is set by hand to hold one line from line to line */
+  .close__word { font-size: clamp(36px, 7.4vw, 112px); line-height: 1.1; white-space: nowrap; }
+  /* the detail strip runs two-up on a phone (sections.md, strip: two-up at 165) */
+  @media (max-width: 639px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .strip > .pl-photo { grid-column: auto; } }
 </style>
 </head>
 <body>
-<!-- type: place (mercado de bairro, trade food/grocer), short page: 2 photographs (library stand-ins)
-     deal: hero place, nav nav-cards (short page: plain words, no panels), close close-type, footer footer-visit (name set wide),
-     rhythm space, buttons block, mark ring, palette white-navy-tab (a white ground like a shop's shelving
-     and the orange of price tags), type instrument-sans; offer composition pair (two groups + span-6 photograph);
-     place composition, type moment and rooms layout: not used (short page)
-     moments: picture-develops on the section's photograph (photo-chapters re-dealt: past the short page) -->
+<!-- type: place (mercado de bairro; trade grocer/food), compact page: 10 photographs (2 library, 8 live search, all stand-ins)
+     deal: hero place, nav nav-cards (plain words: no panel photographs left), close close-word (type moment: name),
+     footer footer-columns, rhythm space, buttons block, mark arc, palette flour-terracotta (a warm flour-white
+     ground like paper bags and wooden crates, the terracotta of clay pots and ripe tomatoes), type albert,
+     offer composition strip (three groups on span-4, four 1:1 details under them), place composition trio: not used
+     (compact page without a place section), rooms: not used
+     moments: picture-develops on the visit photograph (photo-chapters re-dealt: not enough frames left for its chapters) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Pular para o conteúdo</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Mercado da Evelin</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Mercado da Evelin</a>
     <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#visit">Horário</a></div>
       <div class="nav__item"><a class="nav__link" href="#ofertas">Ofertas</a></div>
       <div class="nav__item"><a class="nav__link" href="#mais-vendidos">Mais vendidos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#visit">Horário</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#ofertas">Ver as ofertas</a>
@@ -89,68 +92,123 @@
     </div></div>
   </section>
 
-  <section class="section" id="loja" style="--h: 1; --hm: 2" aria-labelledby="loja-h">
+  <section class="section" id="visit" data-place="visit" style="--h: 1" aria-labelledby="visit-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="loja-h">Ofertas e mais vendidos da semana</h2>
-        <p>Preços válidos até domingo ou enquanto durar o estoque.</p>
+        <h2 id="visit-h">Horário e endereço do mercado</h2>
       </div>
       <div class="grid grid--top">
-        <div class="span-3" id="ofertas">
-          <p class="t-label">Ofertas da semana</p>
-          <ul class="rows">
-            <li><span class="rows__name">Banana prata, kg<small>Antes R$ 6,99</small></span><span class="rows__value" data-assumed>R$ 4,49</span></li>
-            <li><span class="rows__name">Tomate, kg<small>Antes R$ 8,90</small></span><span class="rows__value" data-assumed>R$ 5,99</span></li>
-            <li><span class="rows__name">Arroz tipo 1, 5 kg<small>Antes R$ 29,90</small></span><span class="rows__value" data-assumed>R$ 24,90</span></li>
-            <li><span class="rows__name">Café, 500 g<small>Antes R$ 19,90</small></span><span class="rows__value" data-assumed>R$ 15,99</span></li>
+        <div class="visit visit--card span-6">
+          <div class="visit__cols">
+            <div class="visit__col">
+              <address class="visit__address">Centro</address>
+            </div>
+            <div class="visit__col">
+              <dl class="hours" data-tz="America/Sao_Paulo" data-assumed><dt>Segunda a sexta</dt><dd>7h às 21h</dd><dt>Sábado</dt><dd>7h às 20h</dd><dt>Domingo</dt><dd>7h às 13h</dd></dl>
+            </div>
+          </div>
+          <ul class="visit__rows">
+            <li><span>Pagamento</span><span>Pix, cartão e dinheiro</span></li>
+            <li><span>Entrada</span><span>Sem degrau, carrinhos na porta</span></li>
           </ul>
         </div>
-        <div class="span-3" id="mais-vendidos">
-          <p class="t-label">Mais vendidos</p>
-          <ul class="rows">
-            <li><span class="rows__name">Pão francês, kg<small>Fornadas às 7h e 17h</small></span><span class="rows__value" data-assumed>R$ 13,90</span></li>
-            <li><span class="rows__name">Leite integral, 1 L<small>Caixa</small></span><span class="rows__value" data-assumed>R$ 4,59</span></li>
-            <li><span class="rows__name">Ovos brancos<small>Bandeja com 12</small></span><span class="rows__value" data-assumed>R$ 11,90</span></li>
-            <li><span class="rows__name">Feijão carioca, 1 kg<small>Pacote</small></span><span class="rows__value" data-assumed>R$ 8,49</span></li>
-          </ul>
-        </div>
-        <figure class="pl-photo span-6" style="--pl-r: 1.5" data-moment="picture-develops"><img src="assets/img/photo-m61757972.webp" srcset="assets/img/photo-m61757972-500.webp 500w, assets/img/photo-m61757972-960.webp 960w, assets/img/photo-m61757972.webp 1280w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Cesta de palha com aspargos, abacates, pimentões amarelos e tomates" loading="lazy" decoding="async" data-source="library-057" data-subject="food"></figure>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1" data-moment="picture-develops"><img src="assets/img/photo-f145578364-960.webp" srcset="assets/img/photo-f145578364-500.webp 500w, assets/img/photo-f145578364-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="640" alt="Prateleiras de frutas: bananas, laranjas, maçãs e mamões arrumados em caixas" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
       </div>
-      <div class="visit visit--cols" id="visit" data-place="visit" style="margin-top: var(--s-7)">
-        <div class="visit__cols">
-          <div class="visit__col stack-4">
-            <address class="visit__address">Centro</address>
-          </div>
-          <div class="visit__col">
-            <dl class="hours" data-tz="America/Sao_Paulo" data-assumed><dt>Segunda a sexta</dt><dd>7h às 21h</dd><dt>Sábado</dt><dd>7h às 20h</dd><dt>Domingo</dt><dd>7h às 13h</dd></dl>
-          </div>
-          <div class="visit__col">
-            <dl class="hours"><dt>Pagamento</dt><dd>Pix, cartão e dinheiro</dd><dt>Entrada</dt><dd>Sem degrau</dd></dl>
-          </div>
+    </div>
+  </section>
+
+  <section class="section" id="ofertas" style="--h: 1" aria-labelledby="ofertas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ofertas-h">Ofertas da semana</h2>
+        <p>Preços válidos até domingo ou enquanto durar o estoque.</p>
+      </div>
+      <div class="grid">
+        <a class="tile tile--square span-3" href="#visit">
+          <div class="tile__media"><img src="assets/img/photo-f104973327-960.webp" srcset="assets/img/photo-f104973327-500.webp 500w, assets/img/photo-f104973327-960.webp 960w" sizes="(max-width: 639px) 100vw, 40vw" width="960" height="722" alt="Pencas de banana amontoadas" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+          <div class="tile__head"><h3>Banana prata, kg</h3><span class="tile__price" data-assumed>R$ 4,49</span></div>
+          <p class="tile__facts">Antes R$ 6,99</p>
+        </a>
+        <a class="tile tile--square span-3" href="#visit">
+          <div class="tile__media"><img src="assets/img/photo-f46011159-960.webp" srcset="assets/img/photo-f46011159-500.webp 500w, assets/img/photo-f46011159-960.webp 960w" sizes="(max-width: 639px) 100vw, 40vw" width="960" height="539" alt="Tomates italianos ainda no cacho" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+          <div class="tile__head"><h3>Tomate, kg</h3><span class="tile__price" data-assumed>R$ 5,99</span></div>
+          <p class="tile__facts">Antes R$ 8,90</p>
+        </a>
+        <a class="tile tile--square span-3" href="#visit">
+          <div class="tile__media"><img src="assets/img/photo-f27710859-960.webp" srcset="assets/img/photo-f27710859-500.webp 500w, assets/img/photo-f27710859-960.webp 960w" sizes="(max-width: 639px) 100vw, 40vw" width="960" height="640" alt="Grãos de café torrado" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+          <div class="tile__head"><h3>Café, 500 g</h3><span class="tile__price" data-assumed>R$ 15,99</span></div>
+          <p class="tile__facts">Antes R$ 19,90</p>
+        </a>
+        <a class="tile tile--square span-3" href="#visit">
+          <div class="tile__media"><img src="assets/img/photo-f70245594-960.webp" srcset="assets/img/photo-f70245594-500.webp 500w, assets/img/photo-f70245594-960.webp 960w" sizes="(max-width: 639px) 100vw, 40vw" width="960" height="632" alt="Ovos em caixa de papelão sobre a mesa" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+          <div class="tile__head"><h3>Ovos, dúzia</h3><span class="tile__price" data-assumed>R$ 10,90</span></div>
+          <p class="tile__facts">Antes R$ 12,90</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mais-vendidos" style="--h: 1; --hm: 2" aria-labelledby="vendidos-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="vendidos-h">Os mais vendidos do mercado</h2>
+        <p>O que os vizinhos mais levam toda semana.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-4">
+          <p class="t-label">Hortifrúti</p>
+          <ul class="rows">
+            <li><span class="rows__name">Alface crespa</span><span class="rows__value" data-assumed>R$ 3,49</span></li>
+            <li><span class="rows__name">Cebola, kg</span><span class="rows__value" data-assumed>R$ 5,49</span></li>
+            <li><span class="rows__name">Batata, kg</span><span class="rows__value" data-assumed>R$ 6,99</span></li>
+          </ul>
         </div>
+        <div class="span-4">
+          <p class="t-label">Padaria e frios</p>
+          <ul class="rows">
+            <li><span class="rows__name">Pão francês, kg</span><span class="rows__value" data-assumed>R$ 13,90</span></li>
+            <li><span class="rows__name">Leite integral, 1 L</span><span class="rows__value" data-assumed>R$ 4,59</span></li>
+            <li><span class="rows__name">Queijo muçarela, kg</span><span class="rows__value" data-assumed>R$ 44,90</span></li>
+          </ul>
+        </div>
+        <div class="span-4">
+          <p class="t-label">Mercearia</p>
+          <ul class="rows">
+            <li><span class="rows__name">Arroz tipo 1, 5 kg</span><span class="rows__value" data-assumed>R$ 24,90</span></li>
+            <li><span class="rows__name">Feijão carioca, 1 kg</span><span class="rows__value" data-assumed>R$ 8,49</span></li>
+            <li><span class="rows__name">Açúcar, 1 kg</span><span class="rows__value" data-assumed>R$ 4,79</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid strip">
+        <figure class="pl-photo span-3" style="--pl-r: 1"><img src="assets/img/photo-f61663470-960.webp" srcset="assets/img/photo-f61663470-500.webp 500w, assets/img/photo-f61663470-960.webp 960w" sizes="(max-width: 639px) 100vw, 40vw" width="960" height="722" alt="Pés de alface romana empilhados" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <figure class="pl-photo span-3" style="--pl-r: 1"><img src="assets/img/photo-f22622508-960.webp" srcset="assets/img/photo-f22622508-500.webp 500w, assets/img/photo-f22622508-960.webp 960w" sizes="(max-width: 639px) 100vw, 40vw" width="960" height="640" alt="Tomates maduros bem de perto" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <figure class="pl-photo span-3" style="--pl-r: 1"><img src="assets/img/photo-f174828344-960.webp" srcset="assets/img/photo-f174828344-500.webp 500w, assets/img/photo-f174828344-960.webp 960w" sizes="(max-width: 639px) 100vw, 40vw" width="960" height="722" alt="Maços de coentro fresco em caixotes" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <figure class="pl-photo span-3" style="--pl-r: 1"><img src="assets/img/photo-m61757972-960.webp" srcset="assets/img/photo-m61757972-500.webp 500w, assets/img/photo-m61757972-960.webp 960w" sizes="(max-width: 639px) 100vw, 40vw" width="960" height="640" alt="Cesta de palha com aspargos, abacates, pimentões e tomates" loading="lazy" decoding="async" data-source="library-057" data-subject="food"></figure>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Ofertas novas toda segunda</h2>
-        <p>Passe no mercado ou confira a lista desta semana.</p>
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Ofertas novas toda segunda</h2><p class="t-lead">Passe no mercado ou confira a lista desta semana.</p></div>
+        <a class="btn btn--primary" href="#ofertas">Ver as ofertas<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#ofertas">Ver as ofertas<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <p class="close__word" aria-hidden="true">Mercado da Evelin</p>
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-6 stack-4">
-          <address class="footer__address">Centro</address>
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Mercado da Evelin</a>
+          <p class="footer__lede">O mercado do bairro, no Centro.</p>
         </div>
-        <div class="span-6 start-7 stack-4">
-          <h3>Horário de funcionamento</h3>
-          <dl class="hours" data-tz="America/Sao_Paulo" data-assumed><dt>Segunda a sexta</dt><dd>7h às 21h</dd><dt>Sábado</dt><dd>7h às 20h</dd><dt>Domingo</dt><dd>7h às 13h</dd></dl>
-        </div>
+        <div class="span-2 footer__col"><h3>Horário</h3><ul><li><a href="#visit">Horário e endereço</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Ofertas</h3><ul><li><a href="#ofertas">Ofertas da semana</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Mais vendidos</h3><ul><li><a href="#mais-vendidos">Os mais vendidos</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Endereço</h3><ul><li>Centro</li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Mercado da Evelin</span>
