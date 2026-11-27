@@ -1,0 +1,37 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-m61663250.webp",
+   "files": [
+    "photo-m61663250-500.webp",
+    "photo-m61663250-960.webp",
+    "photo-m61663250-1280.webp",
+    "photo-m61663250.webp",
+    "photo-m61663250-780x975.webp"
+   ],
+   "id": "m61663250",
+   "alt": "Wooden crate of carrots with their tops, red onions and beetroot on weathered blue-grey boards",
+   "by": "Markus Spiske",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Basket_of_Vegetables_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61757972.webp",
+   "files": [
+    "photo-m61757972-500.webp",
+    "photo-m61757972-960.webp",
+    "photo-m61757972.webp"
+   ],
+   "id": "m61757972",
+   "alt": "Woven basket of groceries on a dark floor: asparagus, avocados, yellow peppers and tomatoes",
+   "by": "Leonie Wise",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Healthy_Grocery_Shopping_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
